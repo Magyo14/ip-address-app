@@ -325,9 +325,10 @@ S.append(tbl([
 ], [1.5*inch, 3.2*inch, 1.8*inch]))
 S.append(Spacer(1, 6))
 S.append(P("A second workflow, <font face='Courier'>.github/workflows/ci.yml</font>, runs lint and tests on Python 3.10, 3.11 and 3.12 for "
-           "every push and pull request, giving fast feedback on GitHub itself. Jenkins configuration used by the team: [[Jenkins version, "
-           "where it runs (local / VM / cloud), job type, webhook URL]]."))
-S.append(shot("Jenkins job page: stage view with all stages green + test result trend", 2.0*inch))
+           "every push and pull request, giving fast feedback on GitHub itself. Jenkins configuration used by the team: Jenkins 2.580.3 LTS on Java 21, "
+           "running locally on a team member's Windows laptop (http://localhost:8080); a Pipeline job using "
+           "<i>Pipeline script from SCM</i> that polls GitHub every two minutes, so no public webhook URL is needed."))
+S.append(Image("fig7_jenkins.png", width=6.5*inch, height=4.58*inch))
 S.append(P("Figure 7 – Jenkins pipeline execution", cap))
 
 S.append(Paragraph("4.7 Security and Reliability Considerations", h2))
