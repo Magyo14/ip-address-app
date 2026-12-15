@@ -101,11 +101,11 @@ python main.py 1.1.1.1 --json                    # machine-readable output
 "We worked in three sprints between November 14 and December 15. Our backlog was a list of user stories — detect my IP, geolocate any IP, handle bad input, dashboard, exports, tests, CI, README — and we tracked them in our group chat with short stand-up check-ins. Each member owned one part, as you saw. All code lives on GitHub, and every change is checked by Jenkins and GitHub Actions before we count it as done."
 Show the commit history tab. Keep this factual: show what is on GitHub.
 
-### 8. Closing — everyone, one sentence each (README top)
-- Daniel: what he learned about leading/planning the project.
-- Justin: what he learned about REST APIs and error handling.
-- Rohan: what he learned about testing and CI/CD (e.g. setting up Jenkins, IPv6 not being available on our connection).
-- Daniel ends: "Future work: caching and a backup geolocation provider, a web dashboard with an interactive map, and traceroute mapping. Our repository is github.com/Magyo14/ip-address-app. Thank you, Sir Ian."
+### 8. Closing — everyone, one or two sentences each (README top)
+- **Daniel:** "As project lead, I learned that splitting the work into clear parts — the API client, the dashboard, and the tests and pipeline — with one owner each, and keeping each sprint small, made it much easier to finish on time and know who to ask when something broke."
+- **Justin:** "Working on the REST client taught me that you can't trust an external API to always answer: requests can time out, get rate-limited, return an error inside the JSON, or send bad data. So I learned to validate the input before calling the API and to turn every failure into a clear message instead of a crash."
+- **Rohan:** "I learned that automated tests and CI catch problems before anyone else sees them. Setting up Jenkins showed me how a pipeline turns every push into a lint, test and smoke-test run, and our connection having no IPv6 showed why the app must handle missing features gracefully — and why we test with fake API responses instead of the real internet."
+- **Daniel ends:** "For future work, we'd add caching and a backup geolocation provider, a web dashboard with an interactive map, and traceroute mapping. Our repository is github.com/Magyo14/ip-address-app. Thank you, Sir Ian."
 
 ## After recording
 1. Watch it once: check every member speaks, the sound is clear, and the length is 5–10 minutes.
