@@ -51,7 +51,7 @@
 | 2 | 0:45–1:30 | Daniel | `docs/fig1_architecture.png` |
 | 3 | 1:30–3:15 | Justin | `ipgeo/client.py` in VS Code |
 | 4 | 3:15–4:15 | Rohan | `ipgeo/dashboard.py`, then `ipgeo/exporter.py` |
-| 5 | 4:15–6:30 | Rohan (others react) | Terminal live demo, then the HTML report in the browser |
+| 5 | 4:15–6:30 | Rohan | Terminal live demo, then the HTML report in the browser |
 | 6 | 6:30–7:30 | Rohan | Terminal `pytest -v`, then `Jenkinsfile`, then Jenkins job page |
 | 7 | 7:30–8:15 | Daniel | GitHub commit history; report section 4.1 backlog table |
 | 8 | 8:15–8:45 | All | README top again |
@@ -79,18 +79,52 @@ Hand-off: "Rohan will show how we display the results."
 ### 4. Dashboard and exports — Rohan (`dashboard.py`, `exporter.py`)
 "My part is how results are shown and checked." In `dashboard.py`: `build_table` makes one column per IP so IPv4 and IPv6 can be compared side by side — IPv4 in green, IPv6 in magenta. In `exporter.py`: `osm_link` builds the map link, and `to_html` writes a standalone HTML dashboard where every value goes through `html.escape`, so data from the API can't inject scripts — we have a test that proves this.
 
-### 5. Live demo — Rohan types, everyone can comment (terminal)
-Run these one at a time and say what the viewer sees (city, region, country, coordinates, time zone, ISP, ASN):
+### 5. Live demo — Rohan, solo (terminal, then browser)
+Type each command, wait for the result, then say the line. Point at the screen with the mouse as you name each field. Results come live from the API, so read out what is actually on screen if a value differs slightly.
+
+**Opening line**
+"Now I'll show the tool working live. Everything you'll see comes from real API calls made right now."
+
+**Step 1 — Detect my own public IP**
 ```powershell
-python main.py                                   # my own public IP (auto-detect)
-python main.py 8.8.8.8 2001:4860:4860::8888      # IPv4 and IPv6 side by side
-python main.py 192.168.1.1                       # private address -> rejected, no crash
-python main.py not-an-ip                         # invalid input -> clear message
-python main.py 1.1.1.1 --html output/report.html # then open output\report.html
-python main.py 1.1.1.1 --json                    # machine-readable output
+python main.py
 ```
-- On the first command, say: **"Our internet connection has no IPv6, so the tool shows a warning instead of crashing — that's our error handling working. The second command shows IPv6 lookups still work."** (It also shows our real location, so do it quickly, or skip it if the team prefers not to show it.)
-- For the HTML report, run `start output\report.html`, show the cards, and click **Open in OpenStreetMap**.
+"With no arguments, the tool detects this computer's own public IP addresses using the ipify API, then geolocates them with ipapi.co. Here you can see the city, region, country, coordinates, time zone, our internet provider and its ASN, plus a map link. Notice the yellow warning: our connection has no IPv6, so the tool reports that clearly instead of crashing. That's our error handling at work."
+(This shows your real area and ISP. If you don't want that in the video, skip Step 1 and say the IPv6 line during Step 2.)
+
+**Step 2 — IPv4 and IPv6 side by side**
+```powershell
+python main.py 8.8.8.8 2001:4860:4860::8888
+```
+"I can also look up any public address. These are Google's public DNS servers: one IPv4 address and one IPv6 address. Each address gets its own column, IPv4 in green and IPv6 in magenta, so they're easy to compare. Both are located in Mountain View, California, owned by Google, ASN 15169. So even though our own connection has no IPv6, the tool can still look up IPv6 addresses."
+
+**Step 3 — Private address**
+```powershell
+python main.py 192.168.1.1
+```
+"Now a private address, the kind used inside a home or office network. It can't be located on the internet, so the tool rejects it before sending any request, shows a clear message, and doesn't crash."
+
+**Step 4 — Invalid input**
+```powershell
+python main.py not-an-ip
+```
+"And if I type something that isn't an IP address at all, the input validation catches it and tells the user exactly what's wrong."
+
+**Step 5 — HTML dashboard with map link**
+```powershell
+python main.py 1.1.1.1 --html output/report.html
+start output\report.html
+```
+"With the --html option, the result is also saved as a standalone web page. This is Cloudflare's public DNS address." Switch to the browser: "Here's the HTML dashboard: one card per address with the same details. If I click Open in OpenStreetMap..." click it "...it opens a map pinned at the location. Every value on this page is escaped, so data coming from the API can't inject scripts into the page."
+
+**Step 6 — JSON output**
+```powershell
+python main.py 1.1.1.1 --json
+```
+Switch back to the terminal: "Finally, --json gives machine-readable output, so other scripts and automation tools can use our results directly. That's the core of a DevNet tool: it's not just for people, it can be part of an automated workflow."
+
+**Hand-off to Section 6**
+"Next, I'll show how we make sure all of this keeps working: our tests and CI/CD pipeline."
 
 ### 6. Testing and CI/CD — Rohan (terminal, Jenkinsfile, Jenkins)
 1. Run `pytest -v` → "**30 passed**. The tests use a fake HTTP session, so they never need the internet and always give the same result."
