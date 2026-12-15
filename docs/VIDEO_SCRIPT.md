@@ -10,10 +10,20 @@
 | Justin Carl Albelda | Lead Developer – API Integration | REST client (`ipgeo/client.py`) |
 | Rohan Zarate | QA & CI/CD Engineer / UI Developer | Dashboard + exports, live demo, tests, Jenkins |
 
-## How we record
-- One video call (Zoom or Google Meet) with **cameras on**. Rohan shares his laptop screen for the whole video; Daniel and Justin can join from their phones.
-- Rohan controls the screen and switches windows when each person starts talking. Speakers say "next slide"-style cues out loud ("Rohan, open client.py please") so it feels natural.
-- Record with the call's record button (or OBS). If something breaks mid-take, pause, fix, and redo just that section.
+## How we record (Discord)
+- **Rohan records and runs the screen** for the whole video. Daniel and Justin join the Discord voice channel from their phones and speak their parts.
+- Rohan **Shares Screen** in Discord (pick "Screen", not one window) so Daniel and Justin can see what is shown and know when to talk.
+- **Discord cannot record by itself**, so Rohan records with **OBS Studio** (free, obsproject.com). Xbox Game Bar (Win+Alt+R) is not suitable: it records only one app window and stops when you switch windows.
+- **Rohan wears headphones**, so teammates' voices are recorded once (through Desktop Audio) and not picked up again by the mic as an echo.
+- If something breaks mid-take, pause, fix, and redo just that section; OBS can pause and resume.
+
+## Set up OBS once (Rohan, ~10 minutes)
+1. Install OBS Studio and open it. Skip or cancel the auto-configuration wizard.
+2. **Sources → + → Display Capture** → choose your main screen → OK.
+3. Check the **Audio Mixer** shows **Desktop Audio** (Discord voices) and **Mic/Aux** (your voice). Speak and play a Discord sound: both bars should move.
+4. **Settings → Output:** Recording Path = a folder you can find (e.g. `Videos`); Recording Format = **MP4**.
+5. Do a 20-second test recording with a teammate talking on Discord, and play it back to check both voices are clear.
+6. Optional: to show the team's cameras, turn on video in Discord and add **Sources → + → Window Capture → Discord** as a small box in a corner.
 
 ## Before recording (Rohan, ~10 minutes)
 1. Start Jenkins: double-click `C:\Users\LENOVO\jenkins\start-jenkins.cmd`, wait ~30 s, open http://localhost:8080 and check the `ip-address-app` job is green.
@@ -30,7 +40,8 @@
    - **Terminal** (venv active)
    - **Browser tab 2:** http://localhost:8080/job/ip-address-app/ (Jenkins)
    - **Browser tab 3:** https://github.com/Magyo14/ip-address-app/commits/main
-5. Close notifications, Messenger, and anything personal on screen.
+5. Close notifications, Messenger, and anything personal on screen. In Discord, turn on **Do Not Disturb** so pop-ups don't appear in the recording.
+6. Join the Discord voice channel, start Screen Share, then press **Start Recording** in OBS.
 
 ## Presentation flow at a glance
 
