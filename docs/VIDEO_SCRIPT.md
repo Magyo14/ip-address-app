@@ -48,7 +48,7 @@ python main.py 1.1.1.1 --json                    # machine-readable output
 Narrate what the viewer is seeing: city/region/country, coordinates, time zone, ISP and ASN; open the OSM link.
 (Optional resilience demo: turn off Wi-Fi and run again to show a clean error, not a crash.)
 
-**Testing + CI/CD (Member 3)** — run `pytest -v` → "30 passed". Explain mocked HTTP (no network needed). Show Jenkinsfile stages: Checkout → Setup → Lint → Unit Tests → Smoke Test → JUnit report. Show GitHub webhook setting, then the green stage view. If possible, push a tiny commit live and show the build starting. Mention the GitHub Actions workflow runs on Python 3.10–3.12.
+**Testing + CI/CD (Member 3)** — run `pytest -v` → "30 passed". Explain mocked HTTP (no network needed). Show Jenkinsfile stages: Checkout → Setup → Lint → Unit Tests → Smoke Test → JUnit report. Show the job's *Poll SCM* trigger (every 2 minutes), then the green stage view. If possible, push a tiny commit live and show the build starting. Mention the GitHub Actions workflow runs on Python 3.10–3.12.
 
 **Agile (Member 1, others add one sentence)** — [N] sprints of [length]; backlog on [GitHub Projects]; daily stand-up; review + retrospective; branch per feature, PR with review, CI must be green before merge. Show one real PR and the commit graph with *all* members' commits.
 

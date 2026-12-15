@@ -1,5 +1,15 @@
 // Declarative Jenkins pipeline - IP Geolocation & Network Mapper
-// Triggered by a GitHub webhook (push / pull request) on every new commit.
+// Jenkins polls GitHub every 2 minutes and builds each new commit.
+// Runs on Linux and Windows agents: py() picks the right virtualenv path.
+
+def py(String args) {
+    if (isUnix()) {
+        sh ".venv/bin/python ${args}"
+    } else {
+        bat ".venv\\Scripts\\python ${args}"
+    }
+}
+
 pipeline {
     agent any
 
@@ -10,7 +20,7 @@ pipeline {
     }
 
     triggers {
-        githubPush()
+        pollSCM('H/2 * * * *')
     }
 
     stages {
@@ -22,40 +32,33 @@ pipeline {
 
         stage('Setup Environment') {
             steps {
-                sh '''
-                    python3 -m venv .venv
-                    . .venv/bin/activate
-                    python -m pip install --upgrade pip
-                    pip install -r requirements-dev.txt
-                '''
+                script {
+                    if (isUnix()) {
+                        sh 'python3 -m venv .venv'
+                    } else {
+                        bat 'python -m venv .venv'
+                    }
+                }
+                py('-m pip install --upgrade pip')
+                py('-m pip install -r requirements-dev.txt')
             }
         }
 
         stage('Lint') {
             steps {
-                sh '''
-                    . .venv/bin/activate
-                    flake8 ipgeo tests main.py --max-line-length=100
-                '''
+                py('-m flake8 ipgeo tests main.py --max-line-length=100')
             }
         }
 
         stage('Unit Tests') {
             steps {
-                sh '''
-                    . .venv/bin/activate
-                    mkdir -p reports
-                    pytest --junitxml=reports/junit.xml -v
-                '''
+                py('-m pytest --junitxml=reports/junit.xml -v')
             }
         }
 
         stage('Smoke Test (CLI)') {
             steps {
-                sh '''
-                    . .venv/bin/activate
-                    python main.py --version
-                '''
+                py('main.py --version')
             }
         }
     }

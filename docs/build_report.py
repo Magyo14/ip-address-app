@@ -72,9 +72,9 @@ S += [Spacer(1, 0.6*inch), P("University of Santo Tomas", center), P("College of
       Spacer(1, 0.5*inch), P("<b>Formal Project Documentation</b>", center),
       P("IT26210 (DEVASC) – Alternative Assessment (Final Exam Equivalent)", center), Spacer(1, 0.5*inch),
       P("<b>Group 3 – “Yellow Submarine”</b>", center),
-      P("Daniel Elauria De Dios<br/>[[Member 2 full name]]<br/>[[Member 3 full name]]<br/>[[Add / remove rows to match your group]]", center),
-      Spacer(1, 0.4*inch), P("Instructor: [[Sir Luna – add full name]]", center), P("December 2026", center),
-      Spacer(1, 0.4*inch), P("Public GitHub repository: [[https://github.com/YOUR-ORG/ip-geolocation-network-mapper]]", center),
+      P("Daniel Elauria De Dios<br/>Justin Carl Albelda<br/>Rohan Zarate", center),
+      Spacer(1, 0.4*inch), P("Instructor: Ian Luna", center), P("December 2026", center),
+      Spacer(1, 0.4*inch), P("Public GitHub repository: https://github.com/Magyo14/ip-address-app", center),
       NextPageTemplate("main"), PageBreak()]
 
 # ---------------- TOC ----------------
@@ -124,7 +124,7 @@ S.append(tbl([
     ["User interface", "Command-line tool with a colour, table-based dashboard (Rich library); standalone, responsive HTML page"],
     ["Languages / libraries", "Python 3.10+, requests, rich, standard-library ipaddress/argparse/json/html"],
     ["Version control", "Public GitHub repository, feature-branch workflow, pull requests with peer review, README.md"],
-    ["Quality / CI-CD", "pytest/unittest suite, flake8 linting, declarative Jenkinsfile triggered by GitHub webhook, GitHub Actions workflow on Python 3.10–3.12"],
+    ["Quality / CI-CD", "pytest/unittest suite, flake8 linting, declarative Jenkinsfile that polls GitHub for new commits, GitHub Actions workflow on Python 3.10–3.12"],
     ["Process", "Agile/Scrum: product backlog, sprint planning, daily stand-ups, review and retrospective [15], [16]"],
 ], [1.4*inch, 5.1*inch]))
 S.append(Spacer(1, 8))
@@ -193,7 +193,7 @@ S.append(P("Fowler defines continuous integration as the practice of frequently 
            "verified by an automated build and tests [17]. Humble and Farley extend this to continuous delivery, in which a "
            "deployment pipeline is the single path from commit to release [18]. Jenkins implements pipelines as code through a "
            "<i>Jenkinsfile</i>, in either declarative or scripted syntax, with stages, post-build actions and test-report publishing [19]. "
-           "This project uses a declarative Jenkinsfile triggered by a GitHub webhook."))
+           "This project uses a declarative Jenkinsfile that polls GitHub for new commits."))
 S.append(Paragraph("3.9 Git, GitHub and Social Coding", h2))
 S.append(P("GitHub flow is a lightweight, branch-based workflow: create a branch from <font face='Courier'>main</font>, commit, open a "
            "pull request, discuss and review, then merge; webhooks can notify external systems such as Jenkins of each event [20]. "
@@ -208,17 +208,16 @@ S.append(P("The literature shows that (a) network engineering is converging with
 # ---------------- 4 Implementation ----------------
 S.append(Paragraph("4. System Architecture and Implementation", h1))
 S.append(Paragraph("4.1 Team Structure and Agile/Scrum Workflow", h2))
-S.append(P("The team followed Scrum with [[N]] one-week sprints between [[start date]] and [[end date]]. Roles and individual "
+S.append(P("The team followed Scrum with three sprints of about ten days each between 14 November and 15 December 2026. Roles and individual "
            "technical contributions are summarised below and are expanded in the video demonstration."))
 S.append(tbl([
     ["Member", "Scrum role", "Technical contribution"],
-    ["Daniel Elauria De Dios", "[[e.g. Scrum Master]]", "[[e.g. CLI, repository structure, README, sprint facilitation]]"],
-    ["[[Member 2]]", "[[e.g. Product Owner / Developer]]", "[[e.g. REST client, IP validation, error handling (client.py)]]"],
-    ["[[Member 3]]", "[[e.g. Developer / QA]]", "[[e.g. dashboard, HTML exporter, Jenkins pipeline, unit tests]]"],
+    ["Daniel Elauria De Dios", "Project Lead / Scrum Master", "CLI and launcher (cli.py, main.py), repository structure, README, sprint facilitation"],
+    ["Justin Carl Albelda", "Lead Developer – API Integration", "REST client, IP validation and error handling (client.py)"],
+    ["Rohan Zarate", "QA &amp; CI/CD Engineer / UI Developer", "Dashboard and exporters (dashboard.py, exporter.py), unit tests, Jenkins and GitHub Actions pipelines"],
 ], [1.7*inch, 1.7*inch, 3.1*inch]))
 S.append(Spacer(1, 8))
-S.append(P("<b>Scrum events.</b> Sprint planning at the start of each sprint; a [[15-minute]] daily stand-up held [[in Messenger / Discord / "
-           "in person]]; a sprint review demonstrating the working increment; and a retrospective recording what to start, stop and "
+S.append(P("<b>Scrum events.</b> Sprint planning at the start of each sprint; short stand-up check-ins in the team group chat; a sprint review demonstrating the working increment; and a retrospective recording what to start, stop and "
            "continue. <b>Artefacts.</b> The product backlog and sprint board were kept in [[GitHub Projects – add link]]. "
            "<b>Definition of Done:</b> code reviewed by a teammate, flake8 clean, unit tests passing locally and in Jenkins, README updated."))
 S.append(P("The table below shows the product backlog and its allocation to sprints. [[Adjust to match your real board.]]"))
@@ -281,9 +280,9 @@ S.append(P("<b>Dashboard.</b> <font face='Courier'>build_table()</font> creates 
            "directly. Rows show version, city, region, country, postal code, coordinates, time zone with UTC offset, ISP/organisation, "
            "ASN and an OpenStreetMap link. The HTML exporter reproduces the same data as responsive cards and escapes every value with "
            "<font face='Courier'>html.escape</font> so that hostile API content cannot inject script."))
-S.append(shot("terminal dashboard showing your real IPv4 and IPv6 results (python main.py)", 2.2*inch))
-S.append(P("Figure 3 – Terminal dashboard (live run)", cap))
-S.append(shot("browser view of output/report.html (python main.py --html output/report.html)", 2.2*inch))
+S.append(Image("fig3_dashboard.png", width=6.5*inch, height=3.77*inch))
+S.append(P("Figure 3 – Terminal dashboard (live run for 8.8.8.8 and 2001:4860:4860::8888)", cap))
+S.append(Image("fig4_html_report.png", width=6.5*inch, height=3.66*inch))
 S.append(P("Figure 4 – Standalone HTML dashboard with map link", cap))
 
 S.append(Paragraph("4.4 Version Control and Collaboration on GitHub", h2))
@@ -291,8 +290,8 @@ S.append(P("The repository is public and contains the source code, tests, pipeli
            "and usage instructions, testing instructions and CI/CD notes. The team used a branch-based GitHub flow [20]: "
            "<font face='Courier'>main</font> always holds working code; each backlog item is developed on a "
            "<font face='Courier'>feature/&lt;name&gt;</font> branch and merged through a pull request that needs one teammate’s review and a passing CI check. "
-           "[[Describe a real example: number of commits/PRs, a merge conflict you resolved, an issue you tracked.]]"))
-S.append(shot("GitHub: commit history / pull request with review comments / Projects board", 1.6*inch))
+           "The repository is hosted at https://github.com/Magyo14/ip-address-app; every push to <font face='Courier'>main</font> triggers the GitHub Actions workflow, and the runs for both commits so far (CI #1 and CI #2) passed lint and all tests."))
+S.append(Image("fig5_github_commits.png", width=6.5*inch, height=2.13*inch))
 S.append(P("Figure 5 – GitHub collaboration evidence", cap))
 
 S.append(Paragraph("4.5 Testing", h2))
@@ -308,12 +307,12 @@ S.append(tbl([
     ["<b>Total</b>", "", "<b>30</b> (all passing; flake8 clean)"],
 ], [1.5*inch, 4.1*inch, 0.9*inch]))
 S.append(Spacer(1, 6))
-S.append(shot("terminal showing: pytest -v  →  30 passed", 1.4*inch))
+S.append(Image("fig6_pytest.png", width=6.5*inch, height=2.15*inch))
 S.append(P("Figure 6 – Local unit-test run", cap))
 
 S.append(Paragraph("4.6 CI/CD Pipeline", h2))
-S.append(P("The declarative <font face='Courier'>Jenkinsfile</font> is stored in the repository (pipeline as code [19]) and runs automatically when GitHub "
-           "notifies Jenkins of a push through a webhook, which implements the continuous-integration practice of verifying every integration [17]."))
+S.append(P("The declarative <font face='Courier'>Jenkinsfile</font> is stored in the repository (pipeline as code [19]) and runs automatically because Jenkins "
+           "polls GitHub every two minutes and builds each new commit, which implements the continuous-integration practice of verifying every integration [17]."))
 S.append(Image("fig2_pipeline.png", width=6.5*inch, height=2.1*inch))
 S.append(tbl([
     ["Stage", "Action", "Fails the build when"],
@@ -339,8 +338,8 @@ S += B(["HTTPS only; every request has a timeout; no credentials are stored (fre
 
 S.append(Paragraph("4.8 Installation and Execution", h2))
 S.append(Preformatted(
-'''git clone https://github.com/<YOUR-ORG>/ip-geolocation-network-mapper.git
-cd ip-geolocation-network-mapper
+'''git clone https://github.com/Magyo14/ip-address-app.git
+cd ip-address-app
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python main.py                                 # my IPv4 + IPv6
@@ -362,8 +361,13 @@ S.append(tbl([
 S.append(Spacer(1, 6))
 S.append(P("Beyond the stated objectives, the team learned that separating the network layer from presentation makes automated testing "
            "straightforward, that a pipeline is most valuable when it fails fast on small errors, and that third-party APIs must be treated "
-           "as an unreliable dependency. [[Add 2–3 sentences on real challenges you faced, e.g. Jenkins–GitHub webhook setup, IPv6 not "
-           "available on your ISP, rate limiting during testing, merge conflicts, schedule coordination.]]"))
+           "as an unreliable dependency. In practice, our test connection had no public IPv6 address, so automatic detection returned only IPv4; "
+           "the tool reported this as a warning instead of failing, and IPv6 behaviour was verified by looking up a "
+           "known public IPv6 address and by the mocked tests. A fresh Python installation lacked the "
+           "<font face='Courier'>rich</font> library, which we solved by installing dependencies into a virtual "
+           "environment from <font face='Courier'>requirements-dev.txt</font>. Git on Windows also treated the report "
+           "PDF as a text file and would have altered its line endings, so we added a "
+           "<font face='Courier'>.gitattributes</font> file that marks PDF and PNG files as binary."))
 S.append(Paragraph("5.2 Recommendations and Future Work", h2))
 S += B(["<b>Resilience:</b> add response caching, retry with exponential back-off, and a fallback provider (for example ipstack or an offline MaxMind GeoLite2 database) when ipapi.co is rate limited.",
         "<b>Accuracy:</b> query two providers and display agreement or a confidence indicator, reflecting the accuracy concerns in [22].",
@@ -408,7 +412,7 @@ S.append(PageBreak())
 S.append(Paragraph("Appendix A – Deliverables Checklist", h1))
 S.append(tbl([
     ["Requirement", "Where satisfied"],
-    ["Public GitHub repository with README.md, linked in report and video description", "[[repository URL]]; README.md at repository root"],
+    ["Public GitHub repository with README.md, linked in report and video description", "https://github.com/Magyo14/ip-address-app; README.md at repository root"],
     ["Python, REST APIs over HTTPS", "ipgeo/client.py; ipify + ipapi.co"],
     ["IPv4 and IPv6 retrieval and geolocation; location shown in UI dashboard", "Sections 4.2–4.3; Figures 3–4"],
     ["Agile/Scrum team workflow", "Section 4.1; [[GitHub Projects board link]]"],

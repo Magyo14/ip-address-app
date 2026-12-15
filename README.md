@@ -75,7 +75,7 @@ flake8 ipgeo tests main.py --max-line-length=100
 | `cli` | Auto-detection, IPv6-unavailable warning, invalid input, exit codes |
 
 ## CI/CD pipeline
-The `Jenkinsfile` defines a declarative pipeline triggered by a **GitHub webhook** on each push:
+The `Jenkinsfile` defines a declarative pipeline. Jenkins **polls GitHub every 2 minutes** and builds each new commit:
 
 `Checkout → Setup Environment (venv + deps) → Lint (flake8) → Unit Tests (pytest, JUnit XML) → Smoke Test (CLI)`
 
@@ -83,11 +83,12 @@ Test results are published in Jenkins through the `junit` step. A second pipelin
 (`.github/workflows/ci.yml`) runs the same checks on Python 3.10–3.12 using GitHub Actions.
 
 **Jenkins setup (once):**
-1. Install the *Git*, *GitHub* and *Pipeline* plugins; ensure the agent has `python3` and `python3-venv`.
-2. New Item → **Multibranch Pipeline** (or Pipeline) → Source: this GitHub repository.
-3. In GitHub: *Settings → Webhooks → Add webhook* → `http://<jenkins-host>:8080/github-webhook/`,
-   content type `application/json`, event **Push** (and Pull requests).
-4. Push a commit — a build starts automatically.
+1. Start Jenkins (`java -jar jenkins.war --httpPort=8080`) and install the suggested plugins.
+   The agent needs Python 3.10+ on its `PATH`; the pipeline runs on Linux (`sh`) and Windows (`bat`) agents.
+2. New Item → **Pipeline** → *Pipeline script from SCM* → Git → `https://github.com/Magyo14/ip-address-app.git`,
+   branch `*/main`, script path `Jenkinsfile`.
+3. Click **Build Now** once. After that Jenkins polls GitHub every 2 minutes, so each push starts a build
+   (no webhook needed, which suits a Jenkins running on a laptop).
 
 ## Project structure
 ```
