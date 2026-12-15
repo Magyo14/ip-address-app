@@ -6,7 +6,7 @@ Replace everything in [brackets] with your real details. Rehearse once; speak in
 ## Before recording (10-minute prep)
 - [ ] Terminal font size 18+, dark theme, window ~120 columns wide so the table doesn't wrap.
 - [ ] `source .venv/bin/activate`, run `python main.py` once to confirm internet/IPv6 works. **If your network has no IPv6, say so on camera** — the tool shows a warning, which is itself a good demo of error handling. Using a phone hotspot sometimes gives IPv6.
-- [ ] Tabs open: GitHub repo, GitHub Projects board / commits / a merged PR, Jenkins job (green stage view), `output/report.html`.
+- [ ] Tabs open: GitHub repo, commit history, Jenkins job (green stage view), `output/report.html`.
 - [ ] Do a green Jenkins build *before* recording, then trigger one more live with a tiny commit if time allows.
 - [ ] Screen-record with camera on (OBS / Zoom / Meet). Export MP4 or upload **Unlisted** to YouTube/Vimeo and test the link in a private window.
 
@@ -19,7 +19,7 @@ Replace everything in [brackets] with your real details. Rehearse once; speak in
 | 3:30–4:30 | Member 3 | Technical role: dashboard + exporters | `dashboard.py`, `exporter.py` |
 | 4:30–6:30 | Any / each in turn | **Live demo** | Terminal, browser |
 | 6:30–7:30 | Member 3 | Testing + Jenkins CI/CD | pytest run, Jenkins stage view |
-| 7:30–8:15 | Member 1 | Agile/Scrum workflow + GitHub | Projects board, PR, commit graph |
+| 7:30–8:15 | Member 1 | Agile/Scrum workflow + GitHub | Backlog table (report 4.1), commit history |
 | 8:15–8:45 | All | Challenges, learnings, future work, thanks | Slide / README |
 
 ## Talking points per section
@@ -50,7 +50,7 @@ Narrate what the viewer is seeing: city/region/country, coordinates, time zone, 
 
 **Testing + CI/CD (Member 3)** — run `pytest -v` → "30 passed". Explain mocked HTTP (no network needed). Show Jenkinsfile stages: Checkout → Setup → Lint → Unit Tests → Smoke Test → JUnit report. Show the job's *Poll SCM* trigger (every 2 minutes), then the green stage view. If possible, push a tiny commit live and show the build starting. Mention the GitHub Actions workflow runs on Python 3.10–3.12.
 
-**Agile (Member 1, others add one sentence)** — [N] sprints of [length]; backlog on [GitHub Projects]; daily stand-up; review + retrospective; branch per feature, PR with review, CI must be green before merge. Show one real PR and the commit graph with *all* members' commits.
+**Agile (Member 1, others add one sentence)** — 3 sprints of about ten days (14 Nov – 15 Dec 2026); backlog of user stories (report section 4.1); stand-up check-ins in the group chat; review + retrospective; branch per feature, PR with review, CI must be green before merge. Show one real PR and the commit graph with *all* members' commits.
 
 **Close (all).** One learning each. Future work: caching/retry and fallback provider, web dashboard with interactive map, traceroute mapping, Webex notification stage, Docker. Say the repo URL.
 

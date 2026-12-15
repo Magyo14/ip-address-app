@@ -218,9 +218,9 @@ S.append(tbl([
 ], [1.7*inch, 1.7*inch, 3.1*inch]))
 S.append(Spacer(1, 8))
 S.append(P("<b>Scrum events.</b> Sprint planning at the start of each sprint; short stand-up check-ins in the team group chat; a sprint review demonstrating the working increment; and a retrospective recording what to start, stop and "
-           "continue. <b>Artefacts.</b> The product backlog and sprint board were kept in [[GitHub Projects – add link]]. "
+           "continue. <b>Artefacts.</b> The product backlog was kept as the user-story list below and tracked in the team group chat. "
            "<b>Definition of Done:</b> code reviewed by a teammate, flake8 clean, unit tests passing locally and in Jenkins, README updated."))
-S.append(P("The table below shows the product backlog and its allocation to sprints. [[Adjust to match your real board.]]"))
+S.append(P("The table below shows the product backlog and its allocation to sprints."))
 S.append(tbl([
     ["ID", "User story", "Sprint", "Status"],
     ["US-1", "As an engineer I can detect my public IPv4 and IPv6 addresses", "1", "Done"],
@@ -415,7 +415,7 @@ S.append(tbl([
     ["Public GitHub repository with README.md, linked in report and video description", "https://github.com/Magyo14/ip-address-app; README.md at repository root"],
     ["Python, REST APIs over HTTPS", "ipgeo/client.py; ipify + ipapi.co"],
     ["IPv4 and IPv6 retrieval and geolocation; location shown in UI dashboard", "Sections 4.2–4.3; Figures 3–4"],
-    ["Agile/Scrum team workflow", "Section 4.1; [[GitHub Projects board link]]"],
+    ["Agile/Scrum team workflow", "Section 4.1"],
     ["GitHub version control", "Section 4.4; Figure 5"],
     ["Automated testing", "Section 4.5; tests/ (30 tests)"],
     ["Jenkins CI/CD pipeline", "Section 4.6; Jenkinsfile; Figure 7"],

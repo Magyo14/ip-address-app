@@ -103,13 +103,12 @@ docs/             report and video script
 ## Team & Agile process
 | Member | Role |
 |---|---|
-| Daniel De Dios | _Replace with role, e.g. Scrum Leader_ |
-| _Member 2_ | _e.g. Lead Python Developer (API integration)_ |
-| _Member 3_ | _e.g. QA / CI-CD Engineer (tests + Jenkins)_ |
+| Daniel Elauria De Dios | Project Lead / Scrum Master |
+| Justin Carl Albelda | Lead Developer – API Integration |
+| Rohan Zarate | QA & CI/CD Engineer / UI Developer |
 
-Work is organised in Scrum sprints with a product backlog on GitHub Projects (Kanban board),
-feature branches (`feature/<name>`), pull requests with at least one peer review, and `main`
-protected by the CI status check. _Update this section with your real sprint dates and board link._
+Work was organised in three Scrum sprints (14 November – 15 December 2026), with the product
+backlog kept as user stories (see the report, section 4.1) and coordination in the team group chat.
 
 ## Limitations
 - Uses the free ipapi.co tier, which is rate limited (see provider's current limits).
