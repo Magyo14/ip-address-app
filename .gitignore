@@ -1,6 +1,7 @@
+.venv/
 __pycache__/
 *.pyc
-ip_report_*.json
-.venv/
-ip_report_*.csv
-out.csv
+reports/
+.pytest_cache/
+output/
+.env

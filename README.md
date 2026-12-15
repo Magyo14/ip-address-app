@@ -1,119 +1,127 @@
-# IP Address Information Tool (IPv4 / IPv6)
+# IP Geolocation & Network Mapper
 
-**DEVASC Project Activity 3 – Social Coding, Option 2: New Application**
-System Integration · Team members: Daniel De Dios, Rohan Zarate, Justin Albelda
+> **IT26210 (DEVASC) Alternative Assessment — Group 3 "Yellow Submarine"**
+> A Python command-line tool that discovers your public **IPv4 and IPv6** addresses (or any
+> public IP you supply), geolocates them through REST APIs over HTTPS, and presents the result
+> in a colour table dashboard, a JSON document, and a shareable HTML dashboard with a map link.
+> Every commit is built and tested automatically by a **Jenkins CI/CD pipeline**
+> (plus a GitHub Actions workflow).
 
-A Python command-line application that gives network technicians formatted information
-about their current public IP addresses and any other IP address, using free public REST APIs.
+![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![Tests](https://img.shields.io/badge/tests-30%20passing-brightgreen) ![CI](https://img.shields.io/badge/CI-Jenkins%20%2B%20GitHub%20Actions-orange)
+
+## Table of contents
+1. [Features](#features) 2. [How it works](#how-it-works) 3. [Installation](#installation)
+4. [Usage](#usage) 5. [Testing](#testing) 6. [CI/CD pipeline](#cicd-pipeline)
+7. [Project structure](#project-structure) 8. [Team & Agile process](#team--agile-process)
+9. [Limitations](#limitations) 10. [References](#references)
 
 ## Features
+- Detects the machine's public **IPv4** and **IPv6** addresses (ipify API).
+- Geolocates any public address (ipapi.co API): city, region, country, postal code,
+  coordinates, time zone, ISP/organisation and ASN.
+- **Colour, table-based terminal dashboard** (`rich`) — IPv4 in green, IPv6 in magenta.
+- **Network map link** (OpenStreetMap pin) for every address.
+- Exports: `--json` for machines, `--html` for a standalone, dark-themed dashboard.
+- Input validation (`ipaddress` module): private, loopback and link-local addresses are rejected
+  *before* any request is made.
+- Graceful failure handling: no IPv6 connectivity, timeouts, HTTP errors, rate limiting and
+  malformed JSON never crash the tool.
+- All network traffic uses **HTTPS** with request timeouts.
+- 30 unit tests using mocked HTTP sessions (no network needed).
 
-| # | Feature | How it works |
-|---|---------|--------------|
-| 1 | Show public IPv4 **and** IPv6 address | `api.ipify.org` and `api6.ipify.org` REST APIs |
-| 2 | Full connection details: city, region, country, country code, coordinates, time zone, **ISP**, **ASN** | `ipapi.co` REST API |
-| 3 | Look up any other IP address (private addresses are detected and analysed locally instead, in both the menu and `--lookup`) | `ipapi.co`, with input validation |
-| 4 | Offline address analysis: version, public/private/loopback/multicast, IPv4 class, binary form, IPv6 compressed/exploded, reverse-DNS name | Python `ipaddress` module |
-| 5 | Subnet calculator: network, mask, wildcard, broadcast, first/last usable host, host count | Python `ipaddress` module |
-| 6 | Export the last result to a timestamped JSON file | `json` module |
-| 7 | Export the last result to a timestamped CSV file (menu option 7, or `--lookup IP --csv FILE`) | `csv` module, in `csv_export.py` |
-| – | Automatic fallback API if `ipapi.co` is down or rate-limited | `ip-api.com` |
-| – | Coloured, boxed table output (disable with `--no-color`) | ANSI escape codes |
-| – | Command-line mode for scripting (`--lookup`, `--json`, `--csv`) | `argparse` |
+## How it works
+```
+ CLI (argparse) ──► client.py ──HTTPS──► api.ipify.org / api6.ipify.org  (my public IPv4 / IPv6)
+        │               │
+        │               └──────HTTPS──► ipapi.co/{ip}/json/               (geolocation JSON)
+        ▼
+  GeoResult dataclass ──► dashboard.py (rich table)
+                      ├─► exporter.py  (JSON, HTML, OpenStreetMap link)
+                      └─► GitHub ─► Jenkins (build + lint + pytest) on every commit
+```
 
 ## Installation
-
-Requires Python 3.11 or newer (CI tests 3.11, 3.12 and 3.13) and the `requests` package.
-
 ```bash
 git clone https://github.com/Magyo14/ip-address-app.git
 cd ip-address-app
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+Requires Python 3.10 or newer. No API key is needed for the free ipapi.co tier.
 
 ## Usage
-
 ```bash
-python ip_info.py                         # interactive menu
-python ip_info.py --lookup 8.8.8.8        # one lookup, formatted table
-python ip_info.py --lookup me --json      # your own details as raw JSON
-python ip_info.py --lookup 8.8.8.8 --csv out.csv   # table + CSV file (--csv needs --lookup)
-python ip_info.py --lookup 192.168.1.10   # private address: offline analysis, no API call
-python ip_info.py --no-color              # plain output (e.g. for Windows cmd)
+python main.py                         # detect and show my own IPv4 + IPv6
+python main.py 8.8.8.8                 # look up one address
+python main.py 8.8.8.8 2001:4860:4860::8888   # IPv4 and IPv6 side by side
+python main.py 1.1.1.1 --html output/report.html   # also save an HTML dashboard
+python main.py 1.1.1.1 --json          # machine-readable output
+python main.py --no-color              # plain output (logs, screen readers)
 ```
+Exit code is `0` if at least one address was geolocated, otherwise `1`.
 
-Sample output (`--lookup 8.8.8.8 --no-color`):
-
-```
-+----------------+---------------------+
-|         DETAILS FOR 8.8.8.8          |
-+----------------+---------------------+
-| IP Address     | 8.8.8.8             |
-| Version        | IPv4                |
-| City           | Mountain View       |
-| Region         | California          |
-| Country        | United States       |
-| Country Code   | US                  |
-| Postal Code    | 94043               |
-| Latitude       | 37.42301            |
-| Longitude      | -122.083352         |
-| Time Zone      | America/Los_Angeles |
-| UTC Offset     | -0800               |
-| ISP / Provider | Google LLC          |
-| ASN            | AS15169             |
-| Data Source    | ipapi.co            |
-+----------------+---------------------+
-```
-
-The CSV file has the same fields as columns: one header row and one data row.
-
-## Running the tests
-
+## Testing
 ```bash
-python -m unittest -v
+pip install -r requirements-dev.txt
+pytest -v                  # or: python -m unittest discover -s tests -t .
+flake8 ipgeo tests main.py --max-line-length=100
+```
+| Module | What the tests prove |
+|---|---|
+| `client` | IP validation, ipify/ipapi parsing, IPv4 + IPv6, error payloads, HTTP errors, timeouts, invalid JSON, missing fields, private IPs never reach the network |
+| `dashboard` | One table column per IP, all key data rendered, empty-result handling |
+| `exporter` | OSM link, JSON round-trip, HTML output is escaped (XSS-safe), file writing |
+| `cli` | Auto-detection, IPv6-unavailable warning, invalid input, exit codes |
+
+## CI/CD pipeline
+The `Jenkinsfile` defines a declarative pipeline triggered by a **GitHub webhook** on each push:
+
+`Checkout → Setup Environment (venv + deps) → Lint (flake8) → Unit Tests (pytest, JUnit XML) → Smoke Test (CLI)`
+
+Test results are published in Jenkins through the `junit` step. A second pipeline
+(`.github/workflows/ci.yml`) runs the same checks on Python 3.10–3.12 using GitHub Actions.
+
+**Jenkins setup (once):**
+1. Install the *Git*, *GitHub* and *Pipeline* plugins; ensure the agent has `python3` and `python3-venv`.
+2. New Item → **Multibranch Pipeline** (or Pipeline) → Source: this GitHub repository.
+3. In GitHub: *Settings → Webhooks → Add webhook* → `http://<jenkins-host>:8080/github-webhook/`,
+   content type `application/json`, event **Push** (and Pull requests).
+4. Push a commit — a build starts automatically.
+
+## Project structure
+```
+ipgeo/            application package (client, dashboard, exporter, cli)
+tests/            unit tests + shared fakes
+main.py           launcher
+Jenkinsfile       Jenkins CI/CD pipeline
+.github/workflows GitHub Actions workflow
+docs/             report and video script
 ```
 
-The unit tests mock every network call, so they run without internet access.
-CI (`.github/workflows/ci.yml`) runs `flake8 . --max-line-length=120` and these tests on every push and pull request to `main`.
+## Team & Agile process
+| Member | Role |
+|---|---|
+| Daniel De Dios | _Replace with role, e.g. Scrum Leader_ |
+| _Member 2_ | _e.g. Lead Python Developer (API integration)_ |
+| _Member 3_ | _e.g. QA / CI-CD Engineer (tests + Jenkins)_ |
 
-## Code structure (for teams continuing the project)
+Work is organised in Scrum sprints with a product backlog on GitHub Projects (Kanban board),
+feature branches (`feature/<name>`), pull requests with at least one peer review, and `main`
+protected by the CI status check. _Update this section with your real sprint dates and board link._
 
-`ip_info.py` is organised in layers, top to bottom:
+## Limitations
+- Uses the free ipapi.co tier, which is rate limited (see provider's current limits).
+- IP geolocation is approximate (typically city-level); VPNs, proxies and mobile carriers can
+  place an address far from the real user.
+- Private/internal addresses cannot be located; there is no offline database.
+- Terminal and static HTML only; no live interactive map or web server.
 
-CSV export lives in its own module, `csv_export.py` (`save_csv()`); JSON export is `save_json()` in `ip_info.py`.
-
-1. **Configuration** – API URLs and timeout. Change an endpoint here only.
-2. **`Color`** – ANSI colour codes; `Color.disable()` turns them off.
-3. **API layer** – `fetch_json()` is the *only* function that touches the network.
-   `get_public_ipv4()`, `get_public_ipv6()` and `get_ip_details()` build on it.
-   Each API's response is converted to one standard dictionary by
-   `normalize_ipapi()` / `normalize_ip_api()`, so the rest of the app does not care which API answered.
-4. **Offline helpers** – `classify_ip()`, `analyze_ip()`, `subnet_info()`.
-5. **Output** – `print_table()` prints any dictionary as a table; field names come from `LABELS`.
-6. **Menu actions** – one `action_*()` function per menu item; each returns the data it showed so it can be exported.
-7. **`interactive()` and `main()`** – the menu loop and command-line arguments.
-
-**To add a new feature:** write an `action_*()` function, add a line to `MENU`, add a branch in
-`interactive()`, add any new field names to `LABELS`, and add a unit test in `test_ip_info.py`
-(or a `test_<module>.py` file next to a new module, like `test_csv_export.py`).
-
-**To add another API:** write a `normalize_*()` function that returns the standard dictionary keys
-and add it to the fallback chain in `get_ip_details()`.
-
-## API notes and limits
-
-- `ipapi.co` free tier: about 1,000 requests/day, no key needed. It returns `{"error": true}` when rate-limited – the app then switches to `ip-api.com` automatically.
-- `ip-api.com` free tier uses plain HTTP and allows 45 requests/minute.
-- `api6.ipify.org` only answers over IPv6; on IPv4-only networks the app shows "Not available".
-
-## Git workflow
-
-- `main` – stable, reviewed code only. Protected: changes arrive through pull requests.
-- `feature/<name>` – one branch per feature/member (e.g. `feature/api-layer`, `feature/subnet-calculator`).
-- Every pull request needs one reviewer's approval and passing tests before merge.
-
-## Backlog (future enhancements – Project Activity 4)
-
-See the presentation / rubric for the prioritised list: GUI or web dashboard, map link for coordinates,
-batch lookup from a file, ping/traceroute, reverse DNS hostname lookup, WHOIS, history log, VPN/proxy detection.
-(CSV export was on this list and is now done – feature 7.)
+## References
+- ipapi.co API documentation — https://ipapi.co/api/
+- ipify API — https://www.ipify.org/
+- Python `ipaddress`, `unittest`, `argparse` documentation — https://docs.python.org/3/
+- Requests — https://requests.readthedocs.io/ · Rich — https://rich.readthedocs.io/
+- Jenkins Pipeline — https://www.jenkins.io/doc/book/pipeline/
+- GitHub flow — https://docs.github.com/en/get-started/using-github/github-flow
+- Full literature review: see `docs/` report.
