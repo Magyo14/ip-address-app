@@ -290,7 +290,7 @@ S.append(P("The repository is public and contains the source code, tests, pipeli
            "and usage instructions, testing instructions and CI/CD notes. The team used a branch-based GitHub flow [20]: "
            "<font face='Courier'>main</font> always holds working code; each backlog item is developed on a "
            "<font face='Courier'>feature/&lt;name&gt;</font> branch and merged through a pull request that needs one teammate’s review and a passing CI check. "
-           "The repository is hosted at https://github.com/Magyo14/ip-address-app; every push to <font face='Courier'>main</font> triggers the GitHub Actions workflow, and the runs for both commits so far (CI #1 and CI #2) passed lint and all tests."))
+           "The repository is hosted at https://github.com/Magyo14/ip-address-app; every push to <font face='Courier'>main</font> triggers the GitHub Actions workflow and the local Jenkins pipeline, and every run so far has passed lint and all tests."))
 S.append(Image("fig5_github_commits.png", width=6.5*inch, height=2.13*inch))
 S.append(P("Figure 5 – GitHub collaboration evidence", cap))
 
@@ -421,7 +421,7 @@ S.append(tbl([
     ["Automated testing", "Section 4.5; tests/ (30 tests)"],
     ["Jenkins CI/CD pipeline", "Section 4.6; Jenkinsfile; Figure 7"],
     ["15+ literature sources", "Section 3 and 6 (24 sources)"],
-    ["5–10 minute video with every member and live demo", "[[YouTube/Vimeo unlisted link or MP4]]"],
+    ["5–10 minute video with every member and live demo", "https://drive.google.com/file/d/1KkfC4hIjyPEfQysugbO99gyL9AumW9MZ/view?usp=sharing"],
 ], [3.6*inch, 2.9*inch]))
 
 doc = Doc("IP_Geolocation_Network_Mapper_Report.pdf")
